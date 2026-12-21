@@ -253,7 +253,10 @@ describe("attributes", () => {
       element.getNodeByNameMustExist("node1"),
     );
     element.selectNode(element.getNodeByNameMustExist("child2"));
-    expect(getLi("node1")).not.toHaveClass("tree-element-closed");
+    // selectNode opens the parent asynchronously
+    await vi.waitFor(() => {
+      expect(getLi("node1")).not.toHaveClass("tree-element-closed");
+    });
 
     element.setAttribute("drag-and-drop", "");
 
